@@ -15,14 +15,11 @@ dependencies:
 
   # Local Storage (pure Dart, no native libs)
   shared_preferences: ^2.2.2
-  path_provider: ^2.1.2
-
   # PDF Generation
   pdf: ^3.10.8
   printing: ^5.12.0
 
   # UI & Design
-  google_fonts: ^6.1.0
   flutter_animate: ^4.5.0
 
   # Image Handling
@@ -50,3 +47,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/fonts/Poppins-Regular.ttf
+    - assets/fonts/Poppins-Bold.ttf
+    - assets/fonts/Poppins-Medium.ttf
+
+## No dependency overrides

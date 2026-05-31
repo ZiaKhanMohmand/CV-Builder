@@ -1,6 +1,5 @@
 // lib/theme/app_theme.dart
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static const Color primaryBlue = Color(0xFF2563EB);
@@ -24,17 +23,17 @@ class AppTheme {
       secondary: accentGold,
       surface: bgCard,
     ),
-    textTheme: GoogleFonts.poppinsTextTheme(),
-    appBarTheme: AppBarTheme(
+    textTheme: const TextTheme(),
+    appBarTheme: const AppBarTheme(
       backgroundColor: bgCard,
       elevation: 0,
       centerTitle: false,
-      titleTextStyle: GoogleFonts.poppins(
+      titleTextStyle: TextStyle(
         color: textPrimary,
         fontSize: 20,
         fontWeight: FontWeight.w600,
       ),
-      iconTheme: const IconThemeData(color: textPrimary),
+      iconTheme: IconThemeData(color: textPrimary),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -43,7 +42,7 @@ class AppTheme {
         elevation: 0,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        textStyle: GoogleFonts.poppins(
+        textStyle: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w600,
         ),
@@ -55,7 +54,7 @@ class AppTheme {
         side: const BorderSide(color: primaryBlue, width: 1.5),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        textStyle: GoogleFonts.poppins(
+        textStyle: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w600,
         ),
@@ -85,8 +84,8 @@ class AppTheme {
         borderSide: const BorderSide(color: primaryBlue, width: 2),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      hintStyle: GoogleFonts.poppins(color: textSecondary, fontSize: 14),
-      labelStyle: GoogleFonts.poppins(color: textSecondary, fontSize: 14),
+      hintStyle: const TextStyle(color: textSecondary, fontSize: 14),
+      labelStyle: const TextStyle(color: textSecondary, fontSize: 14),
     ),
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
       backgroundColor: bgCard,
@@ -113,6 +112,6 @@ class AppTheme {
       seedColor: primaryBlue,
       brightness: Brightness.dark,
     ),
-    textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme),
+    textTheme: const TextTheme(),
   );
 }

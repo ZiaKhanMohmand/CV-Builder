@@ -1,7 +1,7 @@
 // lib/services/pdf_service.dart
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:path_provider/path_provider.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -36,9 +36,14 @@ class PDFService {
   }) async {
     final doc = pw.Document();
     final accent = _hexToPdfColor(cv.accentColor);
-    final font = await PdfGoogleFonts.poppinsRegular();
-    final fontBold = await PdfGoogleFonts.poppinsBold();
-    final fontMedium = await PdfGoogleFonts.poppinsMedium();
+    // Load bundled Poppins fonts from assets to avoid runtime platform plugins
+    final regularData =
+        await rootBundle.load('assets/fonts/Poppins-Regular.ttf');
+    final boldData = await rootBundle.load('assets/fonts/Poppins-Bold.ttf');
+    final mediumData = await rootBundle.load('assets/fonts/Poppins-Medium.ttf');
+    final font = pw.Font.ttf(regularData.buffer.asByteData());
+    final fontBold = pw.Font.ttf(boldData.buffer.asByteData());
+    final fontMedium = pw.Font.ttf(mediumData.buffer.asByteData());
 
     doc.addPage(
       pw.MultiPage(
@@ -384,7 +389,7 @@ class PDFService {
       _buildModernTemplate(cv, isPremium: isPremium);
 
   static Future<String> savePDFToFile(Uint8List bytes, String fileName) async {
-    final dir = await getApplicationDocumentsDirectory();
+    final dir = Directory.systemTemp;
     final file = File('${dir.path}/$fileName.pdf');
     await file.writeAsBytes(bytes);
     return file.path;
